@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regex Forge — Regex Playground & Debugger</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚒️</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">⚒ Regex<b>Forge</b></div>
+    <select id="library"><option value="">📚 Pattern library…</option></select>
+    <div class="spacer"></div>
+    <span class="muted small" id="perf"></span>
+    <button class="btn" id="btn-share">🔗 Share</button>
+  </header>
+
+  <section class="pattern-bar">
+    <div class="pattern-box" id="pattern-box">
+      <span class="slash">/</span>
+      <div class="pat-wrap"><div class="pat-hl" id="pat-hl"></div><input id="pattern" spellcheck="false" autocomplete="off" placeholder="type a regular expression…" /></div>
+      <span class="slash">/</span>
+      <div class="flags" id="flags"></div>
+    </div>
+    <div class="badges"><span class="badge" id="count">0 matches</span><span class="badge" id="risk">risk: —</span></div>
+    <div class="error hidden" id="error"></div>
+    <div class="warnings" id="warnings"></div>
+  </section>
+
+  <main>
+    <section class="pane">
+      <div class="pane-head"><h3>Test string</h3><span class="muted small" id="text-info"></span></div>
+      <div class="editor">
+        <div class="backdrop" id="backdrop"></div>
+        <textarea id="text" spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="pane">
+      <nav class="tabs" id="tabs">
+        <button data-tab="matches" class="on">Matches</button>
+        <button data-tab="explain">Explain</button>
+        <button data-tab="diagram">Diagram</button>
+        <button data-tab="replace">Replace / Split</button>
+        <button data-tab="tests">Tests <b id="test-badge"></b></button>
+        <button data-tab="code">Code</button>
+      </nav>
+      <div class="tab on" id="t-matches"><div id="matches" class="matches"></div></div>
+      <div class="tab" id="t-explain"><ul id="explain" class="explain"></ul></div>
+      <div class="tab" id="t-diagram"><div id="diagram" class="diagram"></div></div>
+      <div class="tab" id="t-replace">
+        <label class="lbl">Replacement <span class="muted small">($1, $&lt;name&gt;, $&amp; supported)</span></label>
+        <input id="replacement" class="field mono" placeholder="e.g. [$1]" />
+        <div class="seg"><button class="on" data-mode="replace">Replace</button><button data-mode="split">Split</button></div>
+        <pre id="replace-out" class="out"></pre>
+      </div>
+      <div class="tab" id="t-tests">
+        <div class="test-add"><input id="case-input" class="field mono" placeholder="Test input…" /><select id="case-should"><option value="1">should match</option><option value="0">should NOT match</option></select><button class="btn primary" id="case-add">Add</button></div>
+        <div id="cases" class="cases"></div>
+        <div id="test-summary" class="muted small"></div>
+      </div>
+      <div class="tab" id="t-code">
+        <div class="seg" id="langs"><button class="on" data-lang="javascript">JavaScript</button><button data-lang="python">Python</button><button data-lang="go">Go</button><button data-lang="php">PHP</button></div>
+        <pre id="code" class="out code"></pre>
+        <button class="btn" id="copy-code">📋 Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="regex-ast.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

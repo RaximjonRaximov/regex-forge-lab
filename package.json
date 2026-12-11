@@ -1,0 +1,12 @@
+{
+  "name": "regex-forge-lab",
+  "version": "1.0.0",
+  "description": "Regex playground & debugger with live highlighting, plain-English explanations, railroad diagrams, test cases, ReDoS-safe execution and code export",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test test/*.test.js" },
+  "keywords": ["regex", "regular-expressions", "playground", "redos", "developer-tools", "express"],
+  "author": "Raximjon Raximov",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.19.2" }
+}
